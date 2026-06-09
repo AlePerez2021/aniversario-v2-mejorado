@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Base - Negro elegante */
+  --bg:         #0a0a0c;
+  --bg2:        #0f0f12;
+  --bg3:        #141418;
+  --surface:    rgba(255,255,255,0.04);
+  --surface2:   rgba(255,255,255,0.07);
+  --border:     rgba(255,255,255,0.08);
+  --border2:    rgba(255,255,255,0.14);
+  
+  /* Rojo elegante - Para acentos principales */
+  --red:        #D32F2F;
+  --red-light:  #E53935;
+  --red-dim:    rgba(211, 47, 47, 0.15);
+  --red-glow:   rgba(211, 47, 47, 0.25);
+  
+  /* Verde elegante - Para WhatsApp y acentos secundarios */
+  --green:      #2E7D32;
+  --green-light:#388E3C;
+  --green-dim:  rgba(46, 125, 50, 0.15);
+  --green-glow: rgba(46, 125, 50, 0.25);
+  
+  /* Textos */
+  --cream:      #f2e8df;
+  --text1:      rgba(242,232,223,0.95);
+  --text2:      rgba(242,232,223,0.55);
+  --text3:      rgba(242,232,223,0.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  color: var(--text1);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Overlay rojo sutil */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, var(--red-dim) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Overlay verde sutil */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 80% 70%, var(--green-dim) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.font-display { font-family: 'Cormorant Garamond', serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(135deg, var(--red), var(--green)); border-radius: 4px; }
+
+/* Selection */
+::selection { background: var(--red-dim); color: var(--cream); }
+
+/* Glass card */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.glass:hover {
+  border-color: var(--red-dim);
+  box-shadow: 0 8px 32px rgba(211, 47, 47, 0.1);
+}
+
+/* Red text gradient */
+.red-text {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Green text gradient */
+.green-text {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Thin divider */
+.line-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+/* Animaciones */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.98); }
+  75% { transform: scale(1.05); }
+}
+.heartbeat { animation: heartbeat 1.4s ease-in-out infinite; }
+
+@keyframes bar-dance {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.bar1 { animation: bar-dance 0.6s ease-in-out infinite; }
+.bar2 { animation: bar-dance 0.6s ease-in-out 0.1s infinite; }
+.bar3 { animation: bar-dance 0.6s ease-in-out 0.2s infinite; }
+.bar4 { animation: bar-dance 0.6s ease-in-out 0.3s infinite; }
+
+/* Clases de compatibilidad */
+.text-navy { color: var(--cream); }
+.text-slate { color: var(--text2); }
+.text-red { color: var(--red); }
+.text-green { color: var(--green); }
+
+.gold-text {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+
+.divider span {
+  color: var(--red);
+  font-size: 12px;
+}
+
+.glass-md {
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+/* Botón rojo */
+.btn-red {
+  background: linear-gradient(135deg, var(--red), var(--red-light));
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-red:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+}
+
+/* Botón verde */
+.btn-green {
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+/* Badge rojo */
+.badge-red {
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  border-radius: 40px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  color: var(--red-light);
+}
+
+/* Badge verde */
+.badge-green {
+  background: var(--green-dim);
+  border: 1px solid var(--green);
+  border-radius: 40px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  color: var(--green-light);
+}
